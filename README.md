@@ -2,6 +2,8 @@ Built by Olivia — https://discord.gg/ojailbreaks
 
 # osvdev-mcp
 
+Audit repairs and reproducible validation: [9 December 2026 resolution](docs/audit-resolution.md).
+
 [![CI](https://github.com/Ximeeek/osvdev-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Ximeeek/osvdev-mcp/actions/workflows/ci.yml)
 
 Read-only OSV.dev research through **23 MCP tools**, a research resource and a

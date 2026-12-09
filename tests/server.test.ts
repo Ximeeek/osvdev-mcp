@@ -6,6 +6,7 @@ import { createServer } from '../src/server.js';
 import { OsvClient } from '../src/service.js';
 import { Transport } from '../src/transport.js';
 import { readConfig } from '../src/config.js';
+import { AppError } from '../src/errors.js';
 
 test('MCP offline discovery/resources/prompts and invalid tool inputs work without upstream access', async () => {
   let fetches = 0;
@@ -31,5 +32,59 @@ test('MCP offline discovery/resources/prompts and invalid tool inputs work witho
     const missing = await client.callTool({ name: 'query_package', arguments: { name: 'example' } });
     assert.equal((missing.structuredContent as any).error.code, 'INVALID_INPUT');
     assert.equal(fetches, 0);
+  } finally { await client.close(); await service.close(); await server.close(); }
+});
+
+test('MCP results bound final escaped UTF-8 JSON-RPC lines and preserve valid boundary results', async () => {
+  let payload: Record<string, unknown> = {};
+  let thrown: AppError | undefined;
+  const service = new OsvClient();
+  service.execute = async () => { if (thrown) throw thrown; return payload; };
+  const { server } = createServer(service);
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  const send = serverTransport.send.bind(serverTransport);
+  let lineBytes = 0;
+  serverTransport.send = async (message, options) => {
+    if ('result' in message && 'content' in (message.result as Record<string, unknown>)) {
+      lineBytes = Buffer.byteLength(JSON.stringify(message), 'utf8') + 1;
+    }
+    await send(message, options);
+  };
+  const client = new Client({ name: 'osvdev-wire-test', version: '1' });
+  const wireBudget = 2 * 1024 * 1024;
+  const call = () => client.callTool({ name: 'source_status', arguments: {} });
+  try {
+    await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
+    for (const char of ['\\', '"', '\u0000', '\n', '\u00e9', '\ud83d\ude00']) {
+      // The largest input that fits the existing inner budget can still exceed
+      // the line limit because the serialized text is escaped a second time.
+      const charBytes = Buffer.byteLength(JSON.stringify(char)) - 2;
+      payload = { value: char.repeat(Math.floor((700_000 - 12) / charBytes)) };
+      const expectedResult = { content: [{ type: 'text', text: JSON.stringify(payload) }], structuredContent: payload };
+      const expectedBytes = Buffer.byteLength(JSON.stringify({ jsonrpc: '2.0', id: 1000, result: expectedResult })) + 1;
+      const result = await call();
+      assert.ok(lineBytes <= wireBudget, `${JSON.stringify(char)} produced ${lineBytes} bytes`);
+      if (expectedBytes > wireBudget - 1024) {
+        assert.equal(result.isError, true);
+        assert.equal((result.structuredContent as any).error.code, 'RESULT_TOO_LARGE');
+      } else {
+        assert.equal(result.isError, undefined);
+        assert.deepEqual(result.structuredContent, payload);
+        assert.deepEqual(JSON.parse((result.content as any)[0].text), payload);
+      }
+    }
+    // Just inside the escaped envelope budget still succeeds; the next larger
+    // backslash payload receives a compact, recoverable error.
+    payload = { value: '\\'.repeat(349_320) };
+    assert.equal((await call()).isError, undefined);
+    assert.ok(lineBytes <= wireBudget - 1024);
+    payload = { value: '\\'.repeat(349_900) };
+    assert.equal(((await call()).structuredContent as any).error.code, 'RESULT_TOO_LARGE');
+    assert.ok(lineBytes < 1024);
+    payload = { value: 'x'.repeat(700_000) };
+    assert.equal(((await call()).structuredContent as any).error.code, 'RESULT_TOO_LARGE');
+    thrown = new AppError('PARSE_ERROR', 'Controlled large source error.', { sourceText: '\\'.repeat(349_900) });
+    assert.equal(((await call()).structuredContent as any).error.code, 'RESULT_TOO_LARGE');
+    assert.ok(lineBytes < 1024);
   } finally { await client.close(); await service.close(); await server.close(); }
 });

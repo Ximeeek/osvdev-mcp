@@ -2,6 +2,7 @@
 import { pathToFileURL } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import type { CallToolResult, RequestId } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { OsvClient, DOC_TOPICS } from './service.js';
 import { errorPayload } from './errors.js';
@@ -21,6 +22,18 @@ const content = { contentOffset, maxContentChars, snapshotId, fresh };
 const pkg = { name: clean(1000).optional(), ecosystem: clean(200).optional(), purl: clean(2000).optional(), version: clean(500).optional() };
 const batchQuery = z.object({ ...pkg, commit: z.string().regex(/^[a-f0-9]{40}$/i).optional(), pageToken }).strict();
 
+function boundedResult(value: Record<string, unknown>, requestId: RequestId, isError = false): CallToolResult {
+  const serialized = JSON.stringify(value);
+  const result: CallToolResult = { ...(isError ? { isError: true } : {}), content: [{ type: 'text', text: serialized }], structuredContent: value };
+  // Measure both copies after JSON escaping, the actual request ID, and the
+  // newline. Keep a conservative 2 MiB source budget with 1 KiB headroom;
+  // this also fits discovery, whose hub limit is tighter than runtime frames.
+  const wireBytes = Buffer.byteLength(JSON.stringify({ jsonrpc: '2.0', id: requestId, result }), 'utf8') + 1;
+  if (Buffer.byteLength(serialized, 'utf8') <= 700_000 && wireBytes <= 2 * 1024 * 1024 - 1024) return result;
+  const error = { error: { code: 'RESULT_TOO_LARGE', message: 'Reduce maxItems, batch size or maxContentChars and retry. No complete result was returned.' } };
+  return { isError: true, content: [{ type: 'text', text: JSON.stringify(error) }], structuredContent: error };
+}
+
 export function createServer(client = new OsvClient()) {
   const server = new McpServer({ name: 'osvdev-mcp', version: '1.0.0' }, { instructions: SERVER_INSTRUCTIONS });
   function tool(name: string, description: string, inputSchema: z.ZodRawShape, options: { local?: boolean; mutates?: boolean } = {}) {
@@ -29,17 +42,9 @@ export function createServer(client = new OsvClient()) {
     }, async (input, extra) => {
       try {
         const value = await client.execute(name, input, extra.signal);
-        const serialized = JSON.stringify(value);
-        // text + structuredContent coexist in an MCP response. Keep total lines
-        // comfortably below the hub's 2 MiB JSON-RPC discovery/forwarding budget.
-        if (Buffer.byteLength(serialized) > 700_000) {
-          const error = { error: { code: 'RESULT_TOO_LARGE', message: 'Reduce maxItems, batch size or maxContentChars and retry. No complete result was returned.' } };
-          return { isError: true, content: [{ type: 'text', text: JSON.stringify(error) }], structuredContent: error };
-        }
-        return { content: [{ type: 'text', text: serialized }], structuredContent: value };
+        return boundedResult(value, extra.requestId);
       } catch (error) {
-        const value = errorPayload(error);
-        return { isError: true, content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value };
+        return boundedResult(errorPayload(error), extra.requestId, true);
       }
     });
   }

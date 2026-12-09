@@ -159,7 +159,7 @@ export class OsvClient {
   private async dispatch(name: string, input: Args, signal: AbortSignal): Promise<Record<string, any>> {
     const options = { fresh: input.fresh ?? false, signal };
     switch (name) {
-      case 'source_status': return { name: 'osvdev-mcp', version: '1.0.0', networkChecked: false, ...this.transport.status() };
+      case 'source_status': return { name: 'osvdev-mcp', version: '1.0.1', networkChecked: false, ...this.transport.status() };
       case 'research_guide': return { guide: RESEARCH_GUIDE };
       case 'clear_cache': return { removed: this.transport.clearCache(), scope: 'this process memory only' };
       case 'prepare_access': return await this.transport.prepareAccess(signal);

@@ -1,6 +1,6 @@
 {
   "name": "osvdev-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "HTML-first OSV.dev vulnerability research with precise official API package and commit queries.",
   "type": "module",
   "license": "MIT",
@@ -16,6 +16,7 @@
     "test:live": "node scripts/live-smoke.mjs",
     "test:helper": "node scripts/helper-smoke.mjs",
     "check:hub": "node scripts/validate-hub.mjs --built",
+    "test:clean": "node scripts/audit-clean-source.mjs",
     "start": "node dist/server.js"
   },
   "dependencies": {

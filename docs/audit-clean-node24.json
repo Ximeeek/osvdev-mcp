@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-09T14:45:59.670Z",
+  "package": "osvdev-mcp",
+  "testedCommit": "1487656108579c6daffeb40317e92cfcf5c45f2a",
+  "ok": true,
+  "environment": {
+    "node": "v24.18.1",
+    "npm": "11.16.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "source": {
+    "immutableGitArchive": true,
+    "trackedFilesOnly": true,
+    "compressedLimitBytes": 67108864,
+    "expandedLimitBytes": 268435456,
+    "compressedBytes": 142878,
+    "archiveSha256": "2b91cbdaabf75e3047f2d4c544b283df4e3bbe1c7fc73b4d1c80f7fad3c26887",
+    "expandedBytes": 447569
+  },
+  "checks": [
+    {
+      "name": "immutable-source-archive",
+      "ok": true
+    },
+    {
+      "name": "npm ci --include=dev --no-audit --no-fund",
+      "ok": true,
+      "elapsedMs": 6430
+    },
+    {
+      "name": "npm run check",
+      "ok": true,
+      "elapsedMs": 1034
+    },
+    {
+      "name": "npm run build",
+      "ok": true,
+      "elapsedMs": 1059
+    },
+    {
+      "name": "npm test",
+      "ok": true,
+      "elapsedMs": 8091,
+      "tests": 114
+    },
+    {
+      "name": "npm run check:hub",
+      "ok": true,
+      "elapsedMs": 146
+    },
+    {
+      "name": "npm run test:health",
+      "ok": true,
+      "elapsedMs": 479
+    }
+  ],
+  "scope": "Finite clean-source acceptance on the recorded OS/runtime. No hub install, catalog admission, live source availability or exhaustive correctness claim."
+}

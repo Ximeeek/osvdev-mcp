@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-09T14:46:19.679Z",
+  "package": "osvdev-mcp",
+  "testedCommit": "1487656108579c6daffeb40317e92cfcf5c45f2a",
+  "ok": true,
+  "environment": {
+    "node": "v22.24.0",
+    "npm": "10.9.9",
+    "platform": "win32",
+    "arch": "x64",
+    "nodeDistribution": {
+      "source": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+      "sha256": "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+      "verifiedAgainst": "https://nodejs.org/dist/v22.24.0/SHASUMS256.txt"
+    }
+  },
+  "source": {
+    "immutableGitArchive": true,
+    "trackedFilesOnly": true,
+    "compressedLimitBytes": 67108864,
+    "expandedLimitBytes": 268435456,
+    "compressedBytes": 142878,
+    "archiveSha256": "2b91cbdaabf75e3047f2d4c544b283df4e3bbe1c7fc73b4d1c80f7fad3c26887",
+    "expandedBytes": 447569
+  },
+  "checks": [
+    {
+      "name": "immutable-source-archive",
+      "ok": true
+    },
+    {
+      "name": "npm ci --include=dev --no-audit --no-fund",
+      "ok": true,
+      "elapsedMs": 10767
+    },
+    {
+      "name": "npm run check",
+      "ok": true,
+      "elapsedMs": 1302
+    },
+    {
+      "name": "npm run build",
+      "ok": true,
+      "elapsedMs": 1466
+    },
+    {
+      "name": "npm test",
+      "ok": true,
+      "elapsedMs": 8372,
+      "tests": 114
+    },
+    {
+      "name": "npm run check:hub",
+      "ok": true,
+      "elapsedMs": 174
+    },
+    {
+      "name": "npm run test:health",
+      "ok": true,
+      "elapsedMs": 524
+    }
+  ],
+  "scope": "Finite clean-source acceptance on the recorded OS/runtime. No hub install, catalog admission, live source availability or exhaustive correctness claim."
+}

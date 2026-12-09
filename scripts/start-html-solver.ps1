@@ -4,7 +4,10 @@ param(
     [string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'osvdev-mcp\html-solver\v3.5.2'),
     [string]$ArchivePath,
     [ValidateRange(1, 110000)][int]$LockTimeoutMs = 110000,
-    [switch]$PrepareOnly
+    [switch]$PrepareOnly,
+    [ValidateRange(1, 180)][int]$StartupTimeoutSeconds = 45,
+    [string]$OwnershipFile,
+    [string]$OwnershipNonce
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,10 +24,12 @@ function Read-HelperState {
 }
 
 if (!$PrepareOnly -and (Read-HelperState)) {
-    @{ endpoint = "$baseUrl/v1"; version = $version; reused = $true } | ConvertTo-Json -Compress
+    @{ ready = $true; endpoint = "$baseUrl/v1"; version = $version; reused = $true } | ConvertTo-Json -Compress
     return
 }
 if (![IO.Path]::IsPathRooted($InstallDirectory)) { throw 'InstallDirectory must be an absolute local path.' }
+$InstallDirectory = [IO.Path]::GetFullPath($InstallDirectory).TrimEnd('\', '/')
+if ($InstallDirectory.StartsWith('\\') -or $InstallDirectory -eq [IO.Path]::GetPathRoot($InstallDirectory).TrimEnd('\', '/')) { throw 'A dedicated absolute local helper directory is required.' }
 New-Item -ItemType Directory -Force -Path $InstallDirectory | Out-Null
 $executable = Join-Path $InstallDirectory 'flaresolverr\flaresolverr.exe'
 $completionMarker = Join-Path $InstallDirectory 'installed.json'
@@ -124,24 +129,37 @@ $helperLocal = Join-Path $helperProfile 'AppData\Local'
 New-Item -ItemType Directory -Force -Path $helperRoaming, $helperLocal | Out-Null
 $settings = @{ USERPROFILE = $helperProfile; APPDATA = $helperRoaming; LOCALAPPDATA = $helperLocal; HOST = '127.0.0.1'; PORT = "$Port"; HEADLESS = 'true'; LOG_LEVEL = 'warning'; LOG_HTML = 'false' }
 $previous = @{}
+$started = $null
+$success = $false
 try {
-    foreach ($key in $settings.Keys) {
-        $previous[$key] = [Environment]::GetEnvironmentVariable($key, 'Process')
-        [Environment]::SetEnvironmentVariable($key, $settings[$key], 'Process')
+    try {
+        foreach ($key in $settings.Keys) {
+            $previous[$key] = [Environment]::GetEnvironmentVariable($key, 'Process')
+            [Environment]::SetEnvironmentVariable($key, $settings[$key], 'Process')
+        }
+        $started = Start-Process -FilePath $executable -WorkingDirectory (Split-Path -Parent $executable) -WindowStyle Hidden -RedirectStandardOutput (Join-Path $InstallDirectory 'stdout.log') -RedirectStandardError (Join-Path $InstallDirectory 'stderr.log') -PassThru
+        if ($OwnershipFile) {
+            @{ processId = $started.Id; nonce = $OwnershipNonce } | ConvertTo-Json -Compress | Set-Content -LiteralPath $OwnershipFile -Encoding Ascii
+        }
+    } finally {
+        foreach ($key in $previous.Keys) { [Environment]::SetEnvironmentVariable($key, $previous[$key], 'Process') }
     }
-    $process = Start-Process -FilePath $executable -WorkingDirectory (Split-Path -Parent $executable) -WindowStyle Hidden -RedirectStandardOutput (Join-Path $InstallDirectory 'stdout.log') -RedirectStandardError (Join-Path $InstallDirectory 'stderr.log') -PassThru
+    $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)
+    while ([DateTime]::UtcNow -lt $deadline) {
+        if (Read-HelperState) {
+            @{ ready = $true; endpoint = "$baseUrl/v1"; version = $version; reused = $false; processId = $started.Id } | ConvertTo-Json -Compress
+            $success = $true
+            return
+        }
+        $started.Refresh()
+        if ($started.HasExited) { throw 'The local helper exited before becoming ready.' }
+        Start-Sleep -Milliseconds 400
+    }
+    throw 'The local helper did not become ready within its startup deadline.'
 } finally {
-    foreach ($key in $previous.Keys) { [Environment]::SetEnvironmentVariable($key, $previous[$key], 'Process') }
-}
-$deadline = [DateTime]::UtcNow.AddSeconds(45)
-while ([DateTime]::UtcNow -lt $deadline) {
-    if (Read-HelperState) {
-        @{ endpoint = "$baseUrl/v1"; version = $version; reused = $false; processId = $process.Id } | ConvertTo-Json -Compress
-        return
+    if (!$success -and $null -ne $started) {
+        # PyInstaller/ChromeDriver can own child processes; stop only this launch.
+        try { & taskkill.exe /PID $started.Id /T /F 2>$null | Out-Null } catch { }
+        Stop-Process -Id $started.Id -ErrorAction SilentlyContinue
     }
-    $process.Refresh()
-    if ($process.HasExited) { throw 'The local helper exited before becoming ready.' }
-    Start-Sleep -Milliseconds 400
 }
-Stop-Process -Id $process.Id -ErrorAction SilentlyContinue
-throw 'The local helper did not become ready within 45 seconds.'

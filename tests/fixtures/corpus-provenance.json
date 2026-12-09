@@ -1,0 +1,63 @@
+[
+  {
+    "file": "corpus-maven-log4j.json",
+    "id": "GHSA-jfh8-c2jp-5v3q",
+    "url": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+    "capturedAt": "2026-12-09T14:37:47.514Z",
+    "status": 200,
+    "sha256": "b7b9a105679c9ec5c17c79540ed05d50811d9d4515a5eaa3b35a73920e54c412",
+    "scope": "Complete official OSV JSON response, whitespace normalized only. OSV may import the GitHub Advisory Database; these are not independent confirmations.",
+    "sourceRecordUrls": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+      "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+    ],
+    "published": "2021-12-10T00:40:56Z",
+    "modified": "2025-10-22T19:37:02.616807Z",
+    "withdrawn": null
+  },
+  {
+    "file": "corpus-pypi-urllib3.json",
+    "id": "GHSA-v845-jxx5-vc9f",
+    "url": "https://api.osv.dev/v1/vulns/GHSA-v845-jxx5-vc9f",
+    "capturedAt": "2026-12-09T14:37:47.730Z",
+    "status": 200,
+    "sha256": "daf58a9121fe3e383e768a5bf1da413c47ec1fd2010e2e4d091d7999428c7b83",
+    "scope": "Complete official OSV JSON response, whitespace normalized only. OSV may import the GitHub Advisory Database; these are not independent confirmations.",
+    "sourceRecordUrls": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2023-43804"
+    ],
+    "published": "2023-10-02T23:27:05Z",
+    "modified": "2026-09-10T03:49:24.753610811Z",
+    "withdrawn": null
+  },
+  {
+    "file": "corpus-npm-lodash.json",
+    "id": "GHSA-35jh-r3h4-6jhm",
+    "url": "https://api.osv.dev/v1/vulns/GHSA-35jh-r3h4-6jhm",
+    "capturedAt": "2026-12-09T14:37:47.920Z",
+    "status": 200,
+    "sha256": "8f0e3db6f1346af4b02f9698a609d3f74553f5dbf21fe10c093942bb3df823f2",
+    "scope": "Complete official OSV JSON response, whitespace normalized only. OSV may import the GitHub Advisory Database; these are not independent confirmations.",
+    "sourceRecordUrls": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+    ],
+    "published": "2021-05-06T16:05:51Z",
+    "modified": "2026-10-17T02:55:38.085813876Z",
+    "withdrawn": null
+  },
+  {
+    "file": "corpus-withdrawn.json",
+    "id": "GHSA-94h2-9755-qfgp",
+    "url": "https://api.osv.dev/v1/vulns/GHSA-94h2-9755-qfgp",
+    "capturedAt": "2026-12-09T14:37:48.171Z",
+    "status": 200,
+    "sha256": "05eb2a75ff78889a3bef602b1cbdaa81e7d6be1340e087722da4cabaafd03436",
+    "scope": "Complete official OSV JSON response, whitespace normalized only. OSV may import the GitHub Advisory Database; these are not independent confirmations.",
+    "sourceRecordUrls": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-140391"
+    ],
+    "published": "2026-12-01T15:31:23Z",
+    "modified": "2026-12-03T18:15:03.818223554Z",
+    "withdrawn": "2026-12-03T18:07:31Z"
+  }
+]

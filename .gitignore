@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.osvdev-mcp/
+coverage/
+*.log
+tmp/
+artifacts/

@@ -1,0 +1,31 @@
+{
+  "name": "osvdev-mcp",
+  "version": "1.0.0",
+  "description": "HTML-first OSV.dev vulnerability research with precise official API package and commit queries.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "osvdev-mcp": "dist/server.js" },
+  "files": ["dist", "scripts", "README.md", "LICENSE", "HUB-COMPATIBILITY.md", "xim3k-hub.json", "xim3k-hub.setup.json"],
+  "repository": { "type": "git", "url": "git+https://github.com/Ximeeek/osvdev-mcp.git" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test tests/*.test.ts",
+    "test:health": "node scripts/health-check.mjs",
+    "test:live": "node scripts/live-smoke.mjs",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "cheerio": "1.2.0",
+    "turndown": "7.2.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/turndown": "5.0.6",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -91,6 +91,7 @@ test('advisory mismatched IDs, missing metadata, malformed fields, and unknown e
   assert.throws(() => parseVulnerability(html, recordUrl, 'CVE-2020-1234'), { code: 'PARSE_ERROR' });
   assert.throws(() => parseVulnerability('<html></html>', recordUrl, recordId), { code: 'PARSE_ERROR' });
   assert.throws(() => parseVulnerability(html.replace('2025-03-05T06:07:08Z', 'not a date'), recordUrl, recordId), { code: 'PARSE_ERROR' });
+  assert.throws(() => parseVulnerability(html.replace('2025-03-06T07:08:09Z', 'not a date'), recordUrl, recordId), { code: 'PARSE_ERROR' });
   assert.throws(() => parseVulnerability(html.replace('Introduced</div>', 'Unknown</div>'), recordUrl, recordId), { code: 'PARSE_ERROR' });
   assert.throws(() => parseVulnerability(html.replace('{"severity":"HIGH","cwe_ids":["CWE-79"]}', 'garbage'), recordUrl, recordId), { code: 'PARSE_ERROR' });
 });

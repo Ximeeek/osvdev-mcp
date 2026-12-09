@@ -214,6 +214,23 @@ test('helper refuses unresolved challenges, forged URLs and unsupported native c
   finally { await transport.close(); }
 });
 
+test('helper permits narrow advisory canonical and missing-record redirects', async () => {
+  for (const target of ['https://osv.dev/vulnerability/GHSA-example-1234-5678', 'https://osv.dev/list?q=CVE-2025-10000']) {
+    const transport = new Transport(config({ mode: 'solver' }), (async input => String(input).endsWith('/v1')
+      ? json({ status: 'ok', solution: { url: target, response: html, status: 200 } })
+      : json({ msg: 'FlareSolverr is ready!', version: '3.5.2' })) as typeof fetch);
+    try { assert.equal((await transport.get('https://osv.dev/vulnerability/CVE-2025-10000')).url, target); }
+    finally { await transport.close(); }
+  }
+  for (const target of ['https://osv.dev/list?q=different', 'https://osv.dev/list?q=CVE-2025-10000&ecosystem=npm', 'https://osv.dev/blog/']) {
+    const transport = new Transport(config({ mode: 'solver' }), (async input => String(input).endsWith('/v1')
+      ? json({ status: 'ok', solution: { url: target, response: html, status: 200 } })
+      : json({ msg: 'FlareSolverr is ready!', version: '3.5.2' })) as typeof fetch);
+    try { await assert.rejects(transport.get('https://osv.dev/vulnerability/CVE-2025-10000'), code('UNSAFE_REDIRECT')); }
+    finally { await transport.close(); }
+  }
+});
+
 test('API access never falls back to HTML, errors never echo source or exception text', async () => {
   let calls = 0;
   const transport = new Transport(config(), (async () => { calls++; return doc('<html><title>Just a moment...</title></html>', 403); }) as typeof fetch);

@@ -293,6 +293,7 @@ export function parseVulnerability(html: string, url: string, expectedId: string
   if (!modifiedText || !date(modifiedText)) fail('The advisory page omitted its modification timestamp.');
   if (publishedText && !date(publishedText)) fail('The advisory publication timestamp was malformed.');
   if (withdrawnText && !date(withdrawnText)) fail('The advisory withdrawal timestamp was malformed.');
+  if (withdrawnText && !date(withdrawnText)) fail('The advisory withdrawal timestamp was malformed.');
   const severity: ParsedVulnerability['severity'] = [];
   section('Severity').find('li').each((_, element) => {
     const content = $(element).clone();

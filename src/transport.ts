@@ -323,7 +323,14 @@ export class Transport {
     let target: URL;
     try { target = validateSourceUrl(solution.url); }
     catch { throw new AppError('UNSAFE_REDIRECT', 'The local HTML helper reached an unsupported source route.'); }
-    if (target.origin !== url.origin || target.pathname !== url.pathname || target.search !== url.search) {
+    const advisory = /^\/vulnerability\/[^/]+\/?$/;
+    const canonicalAdvisory = url.hostname === 'osv.dev' && advisory.test(url.pathname)
+      && advisory.test(target.pathname) && !target.search;
+    const missingAdvisorySearch = url.hostname === 'osv.dev' && advisory.test(url.pathname)
+      && target.pathname === '/list' && [...target.searchParams.keys()].length === 1
+      && target.searchParams.get('q') === decodeURIComponent(url.pathname.replace(/^\/vulnerability\//, '').replace(/\/$/, ''));
+    if (target.origin !== url.origin || ((!canonicalAdvisory && !missingAdvisorySearch)
+      && (target.pathname !== url.pathname || target.search !== url.search))) {
       throw new AppError('UNSAFE_REDIRECT', 'The local HTML helper reached a different source document.');
     }
     if (Buffer.byteLength(solution.response) > MAX_BODY_BYTES) throw new AppError('RESPONSE_TOO_LARGE', 'The rendered source exceeds the configured byte limit.');

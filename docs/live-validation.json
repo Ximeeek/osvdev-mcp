@@ -1,0 +1,462 @@
+{
+  "generatedAt": "2026-12-09T09:37:41.322Z",
+  "runtime": "v24.18.1",
+  "platform": "win32",
+  "repetitions": 2,
+  "mode": "direct HTTP through real MCP stdio",
+  "checks": [
+    {
+      "tool": "osv_status",
+      "ok": true,
+      "source": "https://osv.dev/list",
+      "snapshotId": "6f9769277afa1a48c0184ed6db0eabf0102aff20b9ffcabf14202135788c67d2",
+      "fetchedAt": "2026-12-09T09:37:42.432Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=log4j",
+      "snapshotId": "c573ba9c8acd6701c4e26810a347ed0e7d53cabd726caad2282d4b38acbc5752",
+      "fetchedAt": "2026-12-09T09:37:43.337Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=log4j",
+      "snapshotId": "c573ba9c8acd6701c4e26810a347ed0e7d53cabd726caad2282d4b38acbc5752",
+      "fetchedAt": "2026-12-09T09:37:43.337Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=log4j&after=1796296811000000_ROOT-APP-MAVEN-CVE-2026-34481",
+      "snapshotId": "c8be9b8636898bc0f381af6b5186a56a3d48774a955b0e57bc98bb428a7b8cc3",
+      "fetchedAt": "2026-12-09T09:37:44.193Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=OSVDEV-MCP-NO-SUCH-PACKAGE-9e032d490680",
+      "snapshotId": "af70608ec32740ad69453c37436ba18a5db1dc3688fb7049d61bb1e96933fc48",
+      "fetchedAt": "2026-12-09T09:37:44.425Z"
+    },
+    {
+      "tool": "suggest_queries",
+      "ok": true,
+      "source": "https://osv.dev/api/search_suggestions?q=log4j",
+      "snapshotId": "8c209b147c0bbccd08f49975015899e0c4342236c6f64aee4d2ac7e3360ed68b",
+      "fetchedAt": "2026-12-09T09:37:45.157Z"
+    },
+    {
+      "tool": "list_ecosystems",
+      "ok": true,
+      "source": [
+        "https://osv.dev/",
+        "https://osv.dev/list"
+      ],
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "828da18980e164cf20e68b09b9622062aff919663ca111fd19e1c226cf3569b9",
+      "fetchedAt": "2026-12-09T09:37:46.205Z"
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "828da18980e164cf20e68b09b9622062aff919663ca111fd19e1c226cf3569b9",
+      "fetchedAt": "2026-12-09T09:37:46.205Z"
+    },
+    {
+      "tool": "get_record",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "79a10c697078f6dd86567ec18810ec86111168c54edf8ec71e06f57b33e80bae",
+      "fetchedAt": "2026-12-09T09:37:46.571Z"
+    },
+    {
+      "tool": "get_affected",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "79a10c697078f6dd86567ec18810ec86111168c54edf8ec71e06f57b33e80bae",
+      "fetchedAt": "2026-12-09T09:37:46.571Z"
+    },
+    {
+      "tool": "get_references",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "79a10c697078f6dd86567ec18810ec86111168c54edf8ec71e06f57b33e80bae",
+      "fetchedAt": "2026-12-09T09:37:46.571Z"
+    },
+    {
+      "tool": "get_relations",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "828da18980e164cf20e68b09b9622062aff919663ca111fd19e1c226cf3569b9",
+      "fetchedAt": "2026-12-09T09:37:46.205Z"
+    },
+    {
+      "tool": "get_fixes",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "79a10c697078f6dd86567ec18810ec86111168c54edf8ec71e06f57b33e80bae",
+      "fetchedAt": "2026-12-09T09:37:46.571Z"
+    },
+    {
+      "tool": "query_package",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/query",
+      "snapshotId": "3a561bf84e002079d0ef5cd46c78c8e9fa13b82589c7a81c85818ae7ec785bf0",
+      "fetchedAt": "2026-12-09T09:37:46.880Z"
+    },
+    {
+      "tool": "query_package",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/query",
+      "snapshotId": "0501fce1443830077e8955613a18a002da4db1d52ad157be84bde19781b71be3",
+      "fetchedAt": "2026-12-09T09:37:47.211Z"
+    },
+    {
+      "tool": "query_commit",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/query",
+      "snapshotId": "c0e4565e8fadec9eae72e332f2cd57177c46e513471223801077c0cfbb39413a",
+      "fetchedAt": "2026-12-09T09:37:47.651Z"
+    },
+    {
+      "tool": "query_batch",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/querybatch",
+      "snapshotId": "69431deaacbb526b4a5eca5559ced2ca669e6e554751fd02fdfd5eea73fdb366",
+      "fetchedAt": "2026-12-09T09:37:48.996Z"
+    },
+    {
+      "tool": "compare_versions",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/querybatch",
+      "snapshotId": "c246db0209ac286de80a0b3d8f8f6c08185bd5ee25a9a8be6c1f90b09402af71",
+      "fetchedAt": "2026-12-09T09:37:49.278Z"
+    },
+    {
+      "tool": "read_vulnerabilities",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "list_blog",
+      "ok": true,
+      "source": "https://osv.dev/blog/",
+      "snapshotId": "8197df53bbacbbfab73cc7b47ccb1427c6ff3ff7218a75d40108336bc3a30671",
+      "fetchedAt": "2026-12-09T09:37:50.733Z"
+    },
+    {
+      "tool": "read_blog_post",
+      "ok": true,
+      "source": "https://osv.dev/blog/posts/faster-cve-data/",
+      "snapshotId": "d72b6f50dc4fa82e65ce295ed19ab9ea7cf0e48cec20814141eeb5b252a4f2f1",
+      "fetchedAt": "2026-12-09T09:37:50.994Z"
+    },
+    {
+      "tool": "search_documentation",
+      "ok": true,
+      "source": "https://google.github.io/osv.dev/assets/js/search-data.json",
+      "snapshotId": "09ba3ec2baf5146c5c1bd04e857eb46f723bc972ff6b68996aded2cd4c552154",
+      "fetchedAt": "2026-12-09T09:37:51.139Z"
+    },
+    {
+      "tool": "read_documentation",
+      "ok": true,
+      "source": "https://google.github.io/osv.dev/post-v1-query/",
+      "snapshotId": "5722ec056314f80a70309cd070ec167aa8328b0a8cbe33e6fb77e8d4a1edf4eb",
+      "fetchedAt": "2026-12-09T09:37:51.330Z"
+    },
+    {
+      "tool": "read_documentation",
+      "ok": true,
+      "source": "https://ossf.github.io/osv-schema/",
+      "snapshotId": "7863622e495c5e0e48b8e71b54058548911be932c854e6c1bbc62a51b3a01915",
+      "fetchedAt": "2026-12-09T09:37:51.646Z"
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "get_record",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-mxmg-3p7m-2ghr",
+      "snapshotId": "f90259400bb76308ca15e4203a925d03b7c45890ae821e13cb22a2138050a23e",
+      "fetchedAt": "2026-12-09T09:37:53.887Z"
+    },
+    {
+      "tool": "get_record",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-mxmg-3p7m-2ghr",
+      "snapshotId": "55a0874d470891e16270c00f25e1f7c027ec776c2935a7607632c84485f864b6",
+      "fetchedAt": "2026-12-09T09:37:54.074Z"
+    },
+    {
+      "tool": "source_status",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "research_guide",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "osv_status",
+      "ok": true,
+      "source": "https://osv.dev/list",
+      "snapshotId": "6f9769277afa1a48c0184ed6db0eabf0102aff20b9ffcabf14202135788c67d2",
+      "fetchedAt": "2026-12-09T09:37:54.424Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=log4j",
+      "snapshotId": "c573ba9c8acd6701c4e26810a347ed0e7d53cabd726caad2282d4b38acbc5752",
+      "fetchedAt": "2026-12-09T09:37:54.671Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=log4j",
+      "snapshotId": "c573ba9c8acd6701c4e26810a347ed0e7d53cabd726caad2282d4b38acbc5752",
+      "fetchedAt": "2026-12-09T09:37:54.671Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=log4j&after=1796296811000000_ROOT-APP-MAVEN-CVE-2026-34481",
+      "snapshotId": "c8be9b8636898bc0f381af6b5186a56a3d48774a955b0e57bc98bb428a7b8cc3",
+      "fetchedAt": "2026-12-09T09:37:55.118Z"
+    },
+    {
+      "tool": "search_vulnerabilities",
+      "ok": true,
+      "source": "https://osv.dev/list?q=OSVDEV-MCP-NO-SUCH-PACKAGE-9e032d490680",
+      "snapshotId": "af70608ec32740ad69453c37436ba18a5db1dc3688fb7049d61bb1e96933fc48",
+      "fetchedAt": "2026-12-09T09:37:55.385Z"
+    },
+    {
+      "tool": "suggest_queries",
+      "ok": true,
+      "source": "https://osv.dev/api/search_suggestions?q=log4j",
+      "snapshotId": "8c209b147c0bbccd08f49975015899e0c4342236c6f64aee4d2ac7e3360ed68b",
+      "fetchedAt": "2026-12-09T09:37:55.585Z"
+    },
+    {
+      "tool": "list_ecosystems",
+      "ok": true,
+      "source": [
+        "https://osv.dev/",
+        "https://osv.dev/list"
+      ],
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "828da18980e164cf20e68b09b9622062aff919663ca111fd19e1c226cf3569b9",
+      "fetchedAt": "2026-12-09T09:37:56.658Z"
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "828da18980e164cf20e68b09b9622062aff919663ca111fd19e1c226cf3569b9",
+      "fetchedAt": "2026-12-09T09:37:56.658Z"
+    },
+    {
+      "tool": "get_record",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "9d2bbb07c7389fadb57a3a706619429036a954b7ba93ec70aca679be833c5066",
+      "fetchedAt": "2026-12-09T09:37:56.914Z"
+    },
+    {
+      "tool": "get_affected",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "9d2bbb07c7389fadb57a3a706619429036a954b7ba93ec70aca679be833c5066",
+      "fetchedAt": "2026-12-09T09:37:56.914Z"
+    },
+    {
+      "tool": "get_references",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "9d2bbb07c7389fadb57a3a706619429036a954b7ba93ec70aca679be833c5066",
+      "fetchedAt": "2026-12-09T09:37:56.914Z"
+    },
+    {
+      "tool": "get_relations",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "828da18980e164cf20e68b09b9622062aff919663ca111fd19e1c226cf3569b9",
+      "fetchedAt": "2026-12-09T09:37:56.658Z"
+    },
+    {
+      "tool": "get_fixes",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+      "snapshotId": "9d2bbb07c7389fadb57a3a706619429036a954b7ba93ec70aca679be833c5066",
+      "fetchedAt": "2026-12-09T09:37:56.914Z"
+    },
+    {
+      "tool": "query_package",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/query",
+      "snapshotId": "0f99fe0899ecb658485cbc01958d392f266524c9015969b6059d2abce2b70216",
+      "fetchedAt": "2026-12-09T09:37:57.295Z"
+    },
+    {
+      "tool": "query_package",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/query",
+      "snapshotId": "8f21dd1e5f359f0843f4b8b0fde9ea3b6e418b100432bec505b1c9947328987d",
+      "fetchedAt": "2026-12-09T09:37:57.633Z"
+    },
+    {
+      "tool": "query_commit",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/query",
+      "snapshotId": "47beb8534c27442c4c00fce85ad83aa497fd9c98de2f03f3cbd0d2fca28340e5",
+      "fetchedAt": "2026-12-09T09:37:58.157Z"
+    },
+    {
+      "tool": "query_batch",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/querybatch",
+      "snapshotId": "69431deaacbb526b4a5eca5559ced2ca669e6e554751fd02fdfd5eea73fdb366",
+      "fetchedAt": "2026-12-09T09:37:58.611Z"
+    },
+    {
+      "tool": "compare_versions",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/querybatch",
+      "snapshotId": "c246db0209ac286de80a0b3d8f8f6c08185bd5ee25a9a8be6c1f90b09402af71",
+      "fetchedAt": "2026-12-09T09:37:59.381Z"
+    },
+    {
+      "tool": "read_vulnerabilities",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "list_blog",
+      "ok": true,
+      "source": "https://osv.dev/blog/",
+      "snapshotId": "8197df53bbacbbfab73cc7b47ccb1427c6ff3ff7218a75d40108336bc3a30671",
+      "fetchedAt": "2026-12-09T09:38:00.812Z"
+    },
+    {
+      "tool": "read_blog_post",
+      "ok": true,
+      "source": "https://osv.dev/blog/posts/faster-cve-data/",
+      "snapshotId": "d72b6f50dc4fa82e65ce295ed19ab9ea7cf0e48cec20814141eeb5b252a4f2f1",
+      "fetchedAt": "2026-12-09T09:38:01.064Z"
+    },
+    {
+      "tool": "search_documentation",
+      "ok": true,
+      "source": "https://google.github.io/osv.dev/assets/js/search-data.json",
+      "snapshotId": "09ba3ec2baf5146c5c1bd04e857eb46f723bc972ff6b68996aded2cd4c552154",
+      "fetchedAt": "2026-12-09T09:38:01.224Z"
+    },
+    {
+      "tool": "read_documentation",
+      "ok": true,
+      "source": "https://google.github.io/osv.dev/post-v1-query/",
+      "snapshotId": "5722ec056314f80a70309cd070ec167aa8328b0a8cbe33e6fb77e8d4a1edf4eb",
+      "fetchedAt": "2026-12-09T09:38:01.409Z"
+    },
+    {
+      "tool": "read_documentation",
+      "ok": true,
+      "source": "https://ossf.github.io/osv-schema/",
+      "snapshotId": "7863622e495c5e0e48b8e71b54058548911be932c854e6c1bbc62a51b3a01915",
+      "fetchedAt": "2026-12-09T09:38:01.736Z"
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "get_record",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "get_vulnerability",
+      "ok": true,
+      "source": "https://osv.dev/vulnerability/GHSA-mxmg-3p7m-2ghr",
+      "snapshotId": "f90259400bb76308ca15e4203a925d03b7c45890ae821e13cb22a2138050a23e",
+      "fetchedAt": "2026-12-09T09:38:02.902Z"
+    },
+    {
+      "tool": "get_record",
+      "ok": true,
+      "source": "https://api.osv.dev/v1/vulns/GHSA-mxmg-3p7m-2ghr",
+      "snapshotId": "55a0874d470891e16270c00f25e1f7c027ec776c2935a7607632c84485f864b6",
+      "fetchedAt": "2026-12-09T09:38:03.099Z"
+    },
+    {
+      "tool": "source_status",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "research_guide",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    },
+    {
+      "tool": "clear_cache",
+      "ok": true,
+      "source": null,
+      "snapshotId": null,
+      "fetchedAt": null
+    }
+  ],
+  "cloudflareChallengeObserved": false,
+  "limitations": [
+    "No live Cloudflare challenge was observed; successful reads do not demonstrate universal challenge solving.",
+    "No hub catalog admission/install was performed."
+  ],
+  "ok": true
+}

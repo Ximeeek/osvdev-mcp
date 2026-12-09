@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-09T09:28:15.232Z",
+  "mode": "real local helper against public OSV HTML",
+  "runtime": "v24.18.1",
+  "platform": "win32",
+  "source": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+  "cloudflareChallengeObserved": false,
+  "ok": true,
+  "verifiedAdvisory": "GHSA-jfh8-c2jp-5v3q",
+  "nativeSearchItems": 16,
+  "limitations": [
+    "No actual live challenge was encountered.",
+    "Browser helper native after-cursor continuation is unsupported; direct HTTP supplies the required Turbo-Frame header."
+  ]
+}

@@ -6,7 +6,7 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "bin": { "osvdev-mcp": "dist/server.js" },
-  "files": ["dist", "scripts", "README.md", "LICENSE", "HUB-COMPATIBILITY.md", "xim3k-hub.json", "xim3k-hub.setup.json"],
+  "files": ["dist", "scripts/start-html-solver.ps1", "compose.html-solver.yaml", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md", "HUB-COMPATIBILITY.md", "xim3k-hub.json", "xim3k-hub.setup.json"],
   "repository": { "type": "git", "url": "git+https://github.com/Ximeeek/osvdev-mcp.git" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -14,6 +14,8 @@
     "test": "tsx --test tests/*.test.ts",
     "test:health": "node scripts/health-check.mjs",
     "test:live": "node scripts/live-smoke.mjs",
+    "test:helper": "node scripts/helper-smoke.mjs",
+    "check:hub": "node scripts/validate-hub.mjs --built",
     "start": "node dist/server.js"
   },
   "dependencies": {

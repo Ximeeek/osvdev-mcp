@@ -4,7 +4,9 @@ Stable ID: `osvdev`. Repository: [`Ximeeek/osvdev-mcp`](https://github.com/Ximee
 Tracked branch: `main`. Environment prefix: `OSVDEV_`.
 
 This repository implements the source contract documented by
-[`xim3k-hub` 0.6.3](https://github.com/Ximeeek/xim3k-hub/blob/main/docs/ADDING-MCPS.md).
+[`xim3k-hub` authoring guide](https://github.com/Ximeeek/xim3k-hub/blob/da076fdd12cfa8412f828d5301a9c3a8d9fe939a/docs/ADDING-MCPS.md),
+rechecked read-only on 9 December 2026 at commit
+`da076fdd12cfa8412f828d5301a9c3a8d9fe939a`.
 The current hub's curated catalog does not include `osvdev`. Publishing this
 repository and its manifest does not automatically add a card or permit a hub
 installation. Catalog admission requires a separate reviewed hub change and
@@ -38,6 +40,13 @@ No browser or persistent service starts during discovery. The hub's discovery
 budget is 45 seconds for initialization, `notifications/initialized` and all
 `tools/list` pages, with unique nonempty names, at most 50 pages and 10,000 tools,
 at most 2 MiB per response line and 8 MiB total discovery stdout.
+
+The runtime relay's separate frame bound is 32 MiB. OSV conservatively bounds
+complete UTF-8 JSON-RPC tool responses below 2 MiB, including escaped text,
+structured content, the request ID, newline, and forwarding headroom. Oversized
+results return a compact `RESULT_TOO_LARGE` error with narrower-window guidance.
+Malformed source URL encoding returns `PARSE_ERROR`; malformed caller URL
+encoding returns `INVALID_INPUT`. Neither exposes a raw decoding exception.
 
 The hub downloads an exact GitHub commit archive, installs in that immutable
 revision directory and starts runtime requests from durable `data/osvdev`.

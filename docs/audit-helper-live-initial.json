@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "package": "osvdev-mcp",
+  "packageVersion": "1.0.1",
+  "startedAt": "2026-12-09T14:42:52.382Z",
+  "node": "v24.18.1",
+  "platform": "win32",
+  "architecture": "x64",
+  "checks": [
+    {
+      "check": "cold_real_pinned_extraction",
+      "passed": true,
+      "elapsedMs": 30799,
+      "markerSha256": "3391F6BC8FD0FA98E4676BF2DE5D272DB7966D4CF5386D921006A0523BE499C9",
+      "executableSha256": "2B2D3A509133B2C41AB85CBC00986E6CB02DCD26CF3A9754FE54B04B4F95F730",
+      "archiveMode": "reused_verified_release_archive",
+      "startupDuringPrepareOnly": false
+    },
+    {
+      "check": "real_stdio_prepare_access_owned_start",
+      "passed": true,
+      "elapsedMs": 5170,
+      "ready": true,
+      "reused": false,
+      "ownedProcess": true
+    },
+    {
+      "check": "real_stdio_prepare_access_warm_reuse",
+      "passed": true,
+      "elapsedMs": 2,
+      "ready": true,
+      "reused": true,
+      "ownedProcess": true
+    },
+    {
+      "check": "rendered_exact_advisory",
+      "passed": true,
+      "elapsedMs": 4701,
+      "exactId": "GHSA-jfh8-c2jp-5v3q",
+      "cveAlias": "CVE-2021-44228",
+      "source": {
+        "url": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+        "fetchedAt": "2026-12-09T14:43:33.989Z",
+        "transport": "solver_html",
+        "fromCache": false,
+        "httpStatus": null,
+        "snapshotId": "c93800be12665a26783a5a950ae145dc9d5168d634dee1ee1124d151aef69ebb",
+        "provider": "OSV.dev and its original advisory providers"
+      }
+    },
+    {
+      "check": "rendered_native_listing",
+      "passed": true,
+      "elapsedMs": 3431,
+      "returned": 3,
+      "source": {
+        "url": "https://osv.dev/list?q=log4j",
+        "fetchedAt": "2026-12-09T14:43:37.449Z",
+        "transport": "solver_html",
+        "fromCache": false,
+        "httpStatus": null,
+        "snapshotId": "0b7189559b0dae7aa044a1ff06cb534beb47ab1cd7d2f2cb5492ce1c5032522b",
+        "provider": "OSV.dev and its original advisory providers"
+      }
+    },
+    {
+      "check": "first_owned_helper_cleanup",
+      "passed": true,
+      "endpointClosed": true
+    },
+    {
+      "check": "warm_install_restart_without_reextraction",
+      "passed": true,
+      "elapsedMs": 4703,
+      "ready": true,
+      "ownedProcess": true,
+      "markerUnchanged": true,
+      "executableUnchanged": true
+    },
+    {
+      "check": "rendered_exact_advisory_after_restart",
+      "passed": true,
+      "elapsedMs": 4166,
+      "exactId": "GHSA-jfh8-c2jp-5v3q",
+      "cveAlias": "CVE-2021-44228",
+      "source": {
+        "url": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+        "fetchedAt": "2026-12-09T14:43:46.765Z",
+        "transport": "solver_html",
+        "fromCache": false,
+        "httpStatus": null,
+        "snapshotId": "c93800be12665a26783a5a950ae145dc9d5168d634dee1ee1124d151aef69ebb",
+        "provider": "OSV.dev and its original advisory providers"
+      }
+    },
+    {
+      "check": "second_owned_helper_cleanup",
+      "passed": true,
+      "endpointClosed": true
+    },
+    {
+      "check": "temporary_data_removed",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "isolation": {
+    "temporaryDataDirectory": true,
+    "dynamicallyAllocatedLoopbackPort": true,
+    "personalProfilesUsed": false,
+    "sharedHelperModified": false
+  },
+  "archive": {
+    "version": "3.5.2",
+    "sha256": "309ABD7C821546325AE6C509B40D969C5E39034BE2314D21B3F5E0517FEDA7A7",
+    "mode": "reused_verified_release_archive",
+    "origin": "Official pinned NVD installer downloaded and SHA-256 verified these release bytes during this audit session; reused read-only to avoid duplicate downloads.",
+    "bytes": 378135875
+  },
+  "limits": [
+    "A real source challenge was not observed; successful public rendered reads do not certify future challenge solving.",
+    "Cold means a fresh runtime extraction into empty storage; archive-download reuse is reported separately.",
+    "Windows x64 live run only; mocked fault tests cover separate installer failure schedules."
+  ],
+  "finishedAt": "2026-12-09T14:43:47.130Z"
+}

@@ -1,0 +1,114 @@
+{
+    "passed":  true,
+    "observedAt":  "2026-12-09T14:43:28.336Z",
+    "platform":  "win32-x64",
+    "node":  "v24.18.1",
+    "rust":  "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "hubCommit":  "da076fdd12cfa8412f828d5301a9c3a8d9fe939a",
+    "pinnedSourceSha256":  {
+                               "mcp_usage.rs":  "903034f92fcd1f3b666e06f4b36b2fd19af0cc60667e16593772eb198e24116d",
+                               "io.rs":  "0b69e2576699147c54134c5dfefe4ec5458c4c6448dd765bcbfa6a8e366081eb",
+                               "health.rs":  "bb782b99c1bbcfae4fd6c284212fa0306c211d98f3d32642b134febc5a8cf416"
+                           },
+    "cargoLockSha256":  "88fcc24f141b333557094d3b83fb716caa7e2ba0b13dcafaf9fe169518d0a84e",
+    "copiedIoPrimitiveSha256":  [
+                                    "9139a2370202af3b0ef42b9ec70159d6964009d614808aada0b768a87732a1ed",
+                                    "3a2d7d248b600b197bf03bfd212c72d6393f3f25de3b7d67f0047e31fdd950c2",
+                                    "afae4b1a5118d1712a10aacc836f2012d3c53bd9607c13b8811b01dd9b5f39d3"
+                                ],
+    "relayModuleModified":  false,
+    "hubRepositoryModified":  false,
+    "sourceNetworkRequests":  0,
+    "actualRelayFrameLimit":  33554432,
+    "healthDiscoveryLineLimit":  2097152,
+    "conservativeSourceBudget":  2097152,
+    "scope":  "Original pinned relay compiled unchanged; original IO primitives copied verbatim; synthetic already-admitted Reddit session identity and a minimal catalog adapter. Actual MCP registered handlers and SDK stdio with injected service payloads. This is relay forwarding integration, not source catalog admission, installer lifecycle or live vulnerability-source reachability.",
+    "results":  [
+                    {
+                        "package":  "osvdev-mcp",
+                        "version":  "1.0.1",
+                        "sourceHead":  "7ae0a50a1a5dd928e14112be4bac52248b413f71",
+                        "compiledModuleSha256":  {
+                                                     "server.js":  "8fe8eb580b7ea617cd8dbda8cfb271bb7406ee5140b950ba5759c7a9ad53b85f"
+                                                 },
+                        "outcomes":  [
+                                         {
+                                             "name":  "small-before",
+                                             "isError":  false,
+                                             "code":  null,
+                                             "id":  2,
+                                             "bytes":  185,
+                                             "sha256":  "0e3aa5b5f810870adbe017b750eb50e92879bae4ad776540b68be32d97966581"
+                                         },
+                                         {
+                                             "name":  "backslash-near-limit",
+                                             "isError":  false,
+                                             "code":  null,
+                                             "id":  3,
+                                             "bytes":  2095691,
+                                             "sha256":  "13045165130a95e25f5e850f87a975fbe7af7815f9d7b866ea7be02bda8cb8a8"
+                                         },
+                                         {
+                                             "name":  "backslash-audit-counterexample",
+                                             "isError":  true,
+                                             "code":  "RESULT_TOO_LARGE",
+                                             "id":  4,
+                                             "bytes":  400,
+                                             "sha256":  "439281db69ac2ce53ae5db5f1ed5b256b1b4282484f4426f42ffe6d97a54dd8f"
+                                         },
+                                         {
+                                             "name":  "quote-near-limit",
+                                             "isError":  false,
+                                             "code":  null,
+                                             "id":  5,
+                                             "bytes":  2095683,
+                                             "sha256":  "53786d1270252840c8d370e13b24a99dacf9fdbc9371b774236075e61f46bffd"
+                                         },
+                                         {
+                                             "name":  "quote-over-limit",
+                                             "isError":  true,
+                                             "code":  "RESULT_TOO_LARGE",
+                                             "id":  6,
+                                             "bytes":  400,
+                                             "sha256":  "1147c9a8001ede410016af5028f90045080333fd9110486507c5ee9177cfa851"
+                                         },
+                                         {
+                                             "name":  "control-inner-boundary",
+                                             "isError":  false,
+                                             "code":  null,
+                                             "id":  7,
+                                             "bytes":  1516645,
+                                             "sha256":  "e240e4b3ecd2efadc7fef0c9b3f4759215bcc0d1f427e217c8b3b61ebf0ae64b"
+                                         },
+                                         {
+                                             "name":  "unicode",
+                                             "isError":  false,
+                                             "code":  null,
+                                             "id":  8,
+                                             "bytes":  1260165,
+                                             "sha256":  "673ee554cedb16dd35674b0dc814569fe433649b29f64e2b4c659bd4a704e107"
+                                         },
+                                         {
+                                             "name":  "oversized-source-error",
+                                             "isError":  true,
+                                             "code":  "RESULT_TOO_LARGE",
+                                             "id":  9,
+                                             "bytes":  400,
+                                             "sha256":  "7a09e76634a7f80d2dcc671edc095ee9a5e35f525257eafea58ca1078b4f811f"
+                                         },
+                                         {
+                                             "name":  "small-after-errors",
+                                             "isError":  false,
+                                             "code":  null,
+                                             "id":  10,
+                                             "bytes":  212,
+                                             "sha256":  "0f57d21028d0de76761a491d37a398aac471eedde9a5ec33128b8e1834716df8"
+                                         }
+                                     ],
+                        "emittedFrames":  10,
+                        "byteIdentical":  true,
+                        "eofCode":  0,
+                        "postErrorSessionUsable":  true
+                    }
+                ]
+}

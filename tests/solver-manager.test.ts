@@ -39,3 +39,12 @@ test('late helper readiness after cancellation is discarded without restoring re
   assert.equal(helper.status().ready, false);
   await helper.close();
 });
+
+
+test('unsupported-platform automatic preparation never installs or claims ownership', async () => {
+  const descriptor = Object.getOwnPropertyDescriptor(process, 'platform')!;
+  Object.defineProperty(process, 'platform', { ...descriptor, value: 'linux' });
+  const helper = new SolverManager(readConfig({ OSVDEV_SOLVER_AUTO_START: 'true' }), (async () => { throw new Error('offline'); }) as typeof fetch);
+  try { await assert.rejects(helper.prepareAccess(), { code: 'SOLVER_UNAVAILABLE' }); assert.equal(helper.status().ownedProcess, false); }
+  finally { Object.defineProperty(process, 'platform', descriptor); await helper.close(); }
+});

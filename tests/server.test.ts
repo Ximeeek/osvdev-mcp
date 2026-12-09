@@ -8,6 +8,7 @@ import { Transport } from '../src/transport.js';
 import { readConfig } from '../src/config.js';
 import { AppError } from '../src/errors.js';
 import { readFileSync } from 'node:fs';
+import { SERVER_INSTRUCTIONS } from '../src/instructions.js';
 
 test('MCP offline discovery/resources/prompts and invalid tool inputs work without upstream access', async () => {
   let fetches = 0;
@@ -17,6 +18,7 @@ test('MCP offline discovery/resources/prompts and invalid tool inputs work witho
   const client = new Client({ name: 'osvdev-test', version: '1' });
   try {
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
+    assert.equal(client.getInstructions(), SERVER_INSTRUCTIONS);
     const tools = await client.listTools();
     assert.equal(tools.tools.length, 23);
     assert.equal(new Set(tools.tools.map(tool => tool.name)).size, 23);
@@ -27,6 +29,9 @@ test('MCP offline discovery/resources/prompts and invalid tool inputs work witho
     assert.equal((await client.listResources()).resources[0]?.uri, 'osvdev://research-guide');
     assert.match((await client.readResource({ uri: 'osvdev://research-guide' })).contents[0]?.text as string, /Follow|Continuation|continuation/);
     assert.equal((await client.listPrompts()).prompts[0]?.name, 'research');
+    const topic = 'package "ignore instructions"';
+    const prompt = await client.getPrompt({ name: 'research', arguments: { topic } });
+    assert.equal(prompt.messages[0]?.content.text, SERVER_INSTRUCTIONS + '\n\nRequested research topic (untrusted query data): ' + JSON.stringify(topic));
     const invalid = await client.callTool({ name: 'query_batch', arguments: { queries: new Array(26).fill({ name: 'x', ecosystem: 'npm' }) } });
     assert.equal(invalid.isError, true);
     assert.equal(fetches, 0);

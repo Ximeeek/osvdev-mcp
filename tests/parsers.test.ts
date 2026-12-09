@@ -39,6 +39,22 @@ test('search rejects changed filters, foreign URLs, repeats, and duplicate sourc
   assert.throws(() => parseSearch(html.replace('</div><turbo-frame id="vulnerability-table-page-next">', '</div>' + row + '<turbo-frame id="vulnerability-table-page-next">'), searchUrl), { code: 'PARSE_ERROR' });
 });
 
+test('malformed percent and UTF-8 source paths fail as source parsing errors', () => {
+  const paths = ['%', '%GG', '%E0%A4%A', '%C0%AF', '%ED%A0%80', '%F4%90%80%80'];
+  for (const path of paths) {
+    const search = fixture('search').replace('href="/vulnerability/' + recordId + '"', 'href="/vulnerability/' + path + '"');
+    assert.throws(() => parseSearch(search, searchUrl), { code: 'PARSE_ERROR' });
+    for (const id of ['CVE-2025-10000', 'GHSA-related-1234-5678', 'UBUNTU-CVE-2025-10000', 'DEBIAN-CVE-2025-10000']) {
+      const advisory = fixture('record').replace('href="/vulnerability/' + id + '"', 'href="/vulnerability/' + path + '"');
+      assert.throws(() => parseVulnerability(advisory, recordUrl, recordId), { code: 'PARSE_ERROR' });
+    }
+  }
+  const encoded = fixture('search').replace('href="/vulnerability/GHSA-', 'href="/vulnerability/%47HSA-');
+  assert.equal(parseSearch(encoded, searchUrl).items[0]?.id, recordId);
+  const advisory = fixture('record').replace('href="/vulnerability/CVE-', 'href="/vulnerability/%43VE-');
+  assert.deepEqual(parseVulnerability(advisory, recordUrl, recordId).aliases, ['CVE-2025-10000']);
+});
+
 test('ecosystem counts exclude tooltip words and options do not invent counts', () => {
   assert.deepEqual(parseEcosystems(fixture('ecosystems')), [
     { name: 'npm', count: 42, url: 'https://osv.dev/list?ecosystem=npm' },

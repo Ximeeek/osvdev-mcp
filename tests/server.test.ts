@@ -7,6 +7,7 @@ import { OsvClient } from '../src/service.js';
 import { Transport } from '../src/transport.js';
 import { readConfig } from '../src/config.js';
 import { AppError } from '../src/errors.js';
+import { readFileSync } from 'node:fs';
 
 test('MCP offline discovery/resources/prompts and invalid tool inputs work without upstream access', async () => {
   let fetches = 0;
@@ -32,6 +33,34 @@ test('MCP offline discovery/resources/prompts and invalid tool inputs work witho
     const missing = await client.callTool({ name: 'query_package', arguments: { name: 'example' } });
     assert.equal((missing.structuredContent as any).error.code, 'INVALID_INPUT');
     assert.equal(fetches, 0);
+  } finally { await client.close(); await service.close(); await server.close(); }
+});
+
+test('malformed source and caller URL encoding retain bounded public error classifications', async () => {
+  const fixture = (name: string) => readFileSync(new URL('./fixtures/' + name + '.html', import.meta.url), 'utf8');
+  const id = 'GHSA-example-1234-5678';
+  const service = new OsvClient(new Transport(readConfig({ OSVDEV_TRANSPORT: 'http', OSVDEV_REQUEST_INTERVAL_MS: '0' }), async input => {
+    const html = new URL(String(input)).pathname === '/list'
+      ? fixture('search').replace('href="/vulnerability/' + id + '"', 'href="/vulnerability/%E0%A4%A"')
+      : fixture('record').replace('href="/vulnerability/CVE-2025-10000"', 'href="/vulnerability/%E0%A4%A"');
+    return new Response(html, { headers: { 'content-type': 'text/html' } });
+  }));
+  const { server } = createServer(service);
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: 'osvdev-malformed-source-test', version: '1' });
+  try {
+    await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
+    for (const [name, args, code] of [
+      ['search_vulnerabilities', { query: 'example', ecosystem: 'npm' }, 'PARSE_ERROR'],
+      ['get_vulnerability', { id }, 'PARSE_ERROR'],
+      ['get_vulnerability', { id: 'https://osv.dev/vulnerability/%E0%A4%A' }, 'INVALID_INPUT'],
+    ] as const) {
+      const result = await client.callTool({ name, arguments: args });
+      assert.equal(result.isError, true);
+      assert.equal((result.structuredContent as any).error.code, code);
+      assert.ok(Buffer.byteLength(JSON.stringify(result)) < 1024);
+      assert.doesNotMatch(JSON.stringify(result), /URIError|%E0|stack|INTERNAL_ERROR/);
+    }
   } finally { await client.close(); await service.close(); await server.close(); }
 });
 

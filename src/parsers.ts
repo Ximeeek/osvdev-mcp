@@ -81,6 +81,16 @@ function publicLink(value: string | undefined, base: string): string | null {
   } catch { return null; }
 }
 
+function matchesVulnerabilityUrl(href: string | null, id: string): href is string {
+  if (!href) return false;
+  const url = new URL(href);
+  if (url.origin !== 'https://osv.dev') return false;
+  let pathname: string;
+  try { pathname = decodeURIComponent(url.pathname); }
+  catch { return fail('A vulnerability source URL contained malformed path encoding.'); }
+  return pathname === '/vulnerability/' + id;
+}
+
 function assertDocument(html: string): CheerioAPI {
   const $ = load(html);
   const title = clean($('title').text()).toLowerCase();
@@ -145,7 +155,7 @@ export function parseSearch(html: string, url: string): { items: SearchItem[]; n
     const anchor = row.find('a[href^="/vulnerability/"]').first();
     const id = clean(anchor.text());
     const href = publicLink(anchor.attr('href'), url);
-    if (!validId(id) || !href || new URL(href).origin !== 'https://osv.dev' || decodeURIComponent(new URL(href).pathname) !== '/vulnerability/' + id) {
+    if (!validId(id) || !matchesVulnerabilityUrl(href, id)) {
       fail('A vulnerability row omitted or mismatched its source identifier.');
     }
     if (seen.has(id)) fail('The native vulnerability page repeated an identifier.');
@@ -283,7 +293,7 @@ export function parseVulnerability(html: string, url: string, expectedId: string
   const linkedIds = (name: string) => section(name).find('a[href*="/vulnerability/"]').map((_, element) => {
     const identifier = clean($(element).text());
     const href = publicLink($(element).attr('href'), url);
-    if (!validId(identifier) || !href || new URL(href).origin !== 'https://osv.dev' || decodeURIComponent(new URL(href).pathname) !== '/vulnerability/' + identifier) fail('An advisory relationship mismatched its source identifier.');
+    if (!validId(identifier) || !matchesVulnerabilityUrl(href, identifier)) fail('An advisory relationship mismatched its source identifier.');
     return identifier;
   }).get();
   const source = (name: string) => publicLink(section(name).find('a[href]').first().attr('href'), url);
